@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width">
-<meta property="og:title" content="高畠ワイナリー">
+<meta property="og:title" content="コマニー">
 <meta property="og:type" content="website">
 <meta property="og:url" content="http://www.takahata-winery.jp/">
 <meta property="og:image" content="http://www.takahata-winery.jp/img/common/ogp_img_list_product.jpg">
 <meta property="og:description" content="">
 <meta name="description" content="">
-<meta name="keywords" content="高畠ワイナリー,高畠,ワイン,山形県,高畠町">
-<title>AIソムリエ｜高畠ワイナリー【公式】</title>
+<meta name="keywords" content="コマニー">
+<title>AIレコメンド｜コマニー</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&amp;family=Shippori+Mincho+B1:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&amp;display=swap" rel="stylesheet">
-<link href="/css/common.css?<?php echo date("ymdHi"); ?>" rel="stylesheet">
-<link href="/css/ai-sommelier.css?<?php echo date("ymdHi"); ?>" rel="stylesheet">
-<script src="/js/jquery-3.7.1.min.js"></script>
-<script src="/js/common.js?<?php echo date("ymdHi"); ?>"></script>
+<link href="./css/common.css?<?php echo date("ymdHi"); ?>" rel="stylesheet">
+<link href="./css/ai-sommelier.css?<?php echo date("ymdHi"); ?>" rel="stylesheet">
+<script src="./js/jquery-3.7.1.min.js"></script>
+<script src="./js/common.js?<?php echo date("ymdHi"); ?>"></script>
 <style>
   .template{
     display: none;
