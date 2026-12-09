@@ -1,0 +1,1276 @@
+@charset "UTF-8";
+/* CSS Document */
+html {
+  width: 100%;
+}
+body {
+  *font-size: small;
+  *font: x-small;
+  font-size: 13px;
+  color: #000;
+  line-height: 1.5;
+  font-family: "Noto Sans JP", serif;
+  text-align: center;
+  width: 100%;
+  margin: 0px;
+  padding: 0px;
+  background-color: #FFFFFF;
+  -webkit-text-size-adjust: 100%;
+}
+body.noScroll {
+  overflow: hidden;
+}
+#wrap {
+  text-align: left;
+  overflow: hidden;
+}
+h1, h2, h3, h4, h5, p, ul, ol, li, img, table, th, td, dl, dt, dd {
+  margin: 0px;
+  padding: 0px;
+  font-size: 13px;
+}
+p, li, th, td, dt, dd {
+  line-height: 1.5;
+}
+li {
+  list-style-type: none;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+a:link, a:visited {
+  cursor: pointer;
+  color: #000;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+a:hover {
+  opacity: 0.7;
+}
+img {
+  vertical-align: top;
+  border: 0;
+  max-width: 100%;
+  height: auto;
+  -webkit-backface-visibility: hidden;
+}
+a img {
+  vertical-align: bottom;
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+  -webkit-backface-visibility: hidden;
+  -moz-backface-visibility: hidden;
+  -o-backface-visibility: hidden;
+  -ms-backface-visibility: hidden;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+sup, sub {
+  line-height: 1;
+  font-size: 10px;
+}
+input[type="text"], input[type="password"], textarea, select {
+  outline: none;
+}
+body *, body *::before, body *::after {
+  box-sizing: border-box;
+}
+.spOnly {
+  display: none;
+}
+@media only screen and (max-width:767px) {
+  .pcOnly {
+    display: none;
+  }
+  .spOnly {
+    display: block;
+  }
+}
+
+
+/* ---------------------------------------------
+*  header
+--------------------------------------------- */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: #fff;
+}
+header.active,
+header.bg {
+  background: #fff;
+}
+header .inner {
+  height: 120px;
+  padding: 25px 150px 25px 40px;
+  display: flex;
+  justify-content: space-between;
+}
+header h1 a,
+header p a {
+  font-size: 0;
+  width: 280px;
+  aspect-ratio: 280 / 60;
+  display: block;
+  align-items: center;
+  background: url("/img/common/logo_header_bk.svg")no-repeat;
+  background-size: contain;
+  transition: all 0.3s ease;
+}
+header h1 a:hover,
+header p a:hover {
+  opacity: .7;
+}
+header.active p a,
+header.active h1 a,
+header.bg p a,
+header.bg h1 a {
+  background: url("/img/common/logo_header_bk.svg")no-repeat;
+  background-size: contain;
+}
+header #menuBtn {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  width: 42px;
+  height: 26px;
+  cursor: pointer;
+  font-size: 0;
+}
+header #menuBtn h2 {
+  font-size: 14px;
+  position: absolute;
+  bottom: -27px;
+}
+header #menuBtn span, header #menuBtn::before, header #menuBtn::after {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 42px;
+  height: 4px;
+  margin: auto;
+  background: #000;
+  border-radius: 20px;
+}
+header.active #menuBtn h2, header.bg #menuBtn h2 {
+  color: #000;
+}
+header.active #menuBtn span,
+header.active #menuBtn::before,
+header.active #menuBtn::after,
+header.bg #menuBtn span,
+header.bg #menuBtn::before,
+header.bg #menuBtn::after {
+  background: #000;
+}
+header #menuBtn::before {
+  transform: translate(-50%, -15px);
+  content: "";
+}
+header #menuBtn::after {
+  transform: translate(-50%, 12px);
+  content: "";
+}
+header #menuBtn span {
+  transform: translate(-50%, -50%);
+  transition: opacity 150ms 50ms;
+}
+header #menuBtn::before, header #menuBtn::after {
+  transition: transform 200ms;
+}
+header #menuBtn.active span {
+  opacity: 0;
+  transition: opacity 150ms;
+}
+header #menuBtn.active::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+header #menuBtn.active::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+header #menuBtn.active::before,
+header #menuBtn.active::after {
+  width: 35px;
+}
+@media only screen and (max-width:767px) {
+  header .inner {
+    height: 80px;
+    padding: 20px 80px 20px 15px;
+  }
+  header h1 a, header p a {
+    width: 180px;
+  }
+  header #menuBtn {
+    top: 20px;
+    right: 20px;
+    width: 30px;
+    height: 20px;
+  }
+  header #menuBtn span,
+  header #menuBtn::before,
+  header #menuBtn::after {
+    width: 30px;
+  }
+  header #menuBtn::before {
+    transform: translate(-50%, -12px);
+  }
+  header #menuBtn h2 {
+    font-size: 10px;
+    bottom: -20px;
+  }
+  header #menuBtn::after {
+    transform: translate(-50%, 8px);
+  }
+}
+
+
+/* ---------------------------------------------
+*  naviArea
+--------------------------------------------- */
+.naviArea {
+  display: flex;
+  align-items: center;
+}
+#gNavi {
+  z-index: 1;
+}
+#gNavi > ul {
+  height: 42px;
+  display: flex;
+  align-items: center;
+}
+#gNavi > ul > li {
+  font-size: 14px;
+  font-weight: bold;
+  margin: 0 20px;
+  cursor: pointer;
+}
+#gNavi > ul > li a:hover {
+  opacity: .7;
+}
+header.active #gNavi > ul > li a,
+header.active #menuBtn h2,
+header.bg #gNavi > ul > li a,
+header.bg #menuBtn h2 {
+  color: #000 !important;
+}
+@media only screen and (max-width:1023px) {
+  .naviArea {
+    display: none;
+  }
+}
+
+
+/* ---------------------------------------------
+*  menu
+--------------------------------------------- */
+#menu {
+  overflow: hidden;
+  position: fixed;
+  left: 0;
+  top: 120px;
+  z-index: 99;
+  width: 100%;
+  height: 0;
+  box-sizing: border-box;
+  transition: all 0.5s ease;
+}
+#menu.active {
+  height: 100%;
+  background: #000;
+  transition: all 0.5s ease;
+}
+#menu .inner {
+  width: 100%;
+  height: auto;
+  max-width: 1212px;
+  margin: 0 auto;
+  padding: 80px 40px 110px;
+}
+#menu .list {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: inherit;
+}
+#menu .inner li span {
+  pointer-events: none;
+}
+#menu .inner li span,
+#menu .inner li a {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #fff;
+  display: block;
+  margin-top: 5px;
+}
+.bg + #menu .col p a,
+.bg + #menu .inner li a {
+  color: #000;
+}
+@media only screen and (max-width:1000px) {
+  #menu .list {
+    justify-content: flex-start;
+  }
+}
+@media only screen and (max-width:767px) {
+  #menu {
+    top: 80px;
+  }
+  #menu.active {
+    height: 100%;
+  }
+  #menu .inner {
+    padding: 40px 20px;
+    height: auto;
+  }
+  #menu .list {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  #menu .list li {
+    width: 100%;
+  }
+  #menu .list li > ul {
+    width: 100%;
+    display: none;
+    margin-bottom: 20px;
+  }
+  #menu .list li > ul {
+    width: 100%;
+    display: none;
+  }
+  #menu .list li > ul li {
+    width: 100%;
+    padding-left: 1em;
+  }
+  #menu .inner li span {
+    pointer-events: all;
+  }
+}
+
+
+/* ---------------------------------------------
+*  main
+--------------------------------------------- */
+#main .inner {
+  height: 1000px;
+  position: relative;
+}
+#main .inner h1 {
+  position: absolute;
+  font-size: 90px;
+  color: #fff;
+  font-family: "Shippori Mincho B1", serif;
+  font-weight: 400;
+  letter-spacing: -0.1em;
+}
+@media only screen and (max-width:767px) {
+  #main {
+    padding: 0 20px;
+  }
+  #main .inner {
+    height: 100vh;
+  }
+  #main .inner h1 {
+    font-size: 40px;
+  }
+}
+
+
+/* ---------------------------------------------
+*  mainTtl
+--------------------------------------------- */
+.mainTtl p {
+  font-size: 60px;
+  font-family: "Shippori Mincho B1", serif;
+  font-weight: 400;
+  line-height: 1;
+}
+.mainTtl h1, .mainTtl h2 {
+  font-size: 32px;
+  font-family: "Shippori Mincho B1", serif;
+  line-height: 1.3;
+  margin-top: 25px;
+  font-weight: normal;
+}
+@media only screen and (max-width:767px) {
+  .mainTtl p {
+    font-size: 44px;
+  }
+  .mainTtl h1, .mainTtl h2 {
+    font-size: 18px;
+    margin-top: 12px;
+  }
+}
+
+
+/* ---------------------------------------------
+*  section
+--------------------------------------------- */
+section {
+  padding: 0 40px;
+}
+section .inner {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+}
+section h2 {
+  font-family: "Shippori Mincho B1", serif;
+  font-size: 80px;
+  font-weight: 400;
+}
+section h2 span {
+  display: block;
+  font-size: 20px;
+  font-weight: 500;
+}
+section .btn {
+  max-width: 220px;
+  width: 100%;
+}
+section .btn a {
+  display: block;
+  line-height: 70px;
+  padding: 0 0 0 30px;
+  position: relative;
+  border: #333 1px solid;
+  font-size: 16px;
+}
+section .btn a::before {
+  position: absolute;
+  display: block;
+  content: "→";
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+}
+@media only screen and (max-width:767px) {
+  section {
+    padding: 0 20px;
+  }
+  section .btn {
+    max-width: 200px;
+  }
+  section .btn a {
+    line-height: 60px;
+    padding: 0 0 0 20px;
+    font-size: 14px;
+  }
+  section h2 {
+    font-size: 50px;
+  }
+}
+
+
+/* ---------------------------------------------
+*  linkArea
+--------------------------------------------- */
+#linkArea .col3 {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr 1fr 1fr;
+  margin-top: 80px;
+}
+#linkArea .col3 .col {
+  margin: 0 !important;
+  display: block;
+}
+#linkArea .col3 .col a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 300px;
+  padding: 0 20px 0 40px;
+  color: #fff;
+}
+#linkArea .col3 .col.txtBlk a {
+  color: #000;
+}
+#linkArea .col3 .col a img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#linkArea .col3 .col:nth-child(3) a img {
+  object-position: center bottom;
+}
+#linkArea .col3 .col a p {
+  position: relative;
+  z-index: 2;
+  line-height: 1.2;
+  font-family: "Shippori Mincho B1", serif;
+  font-size: 40px;
+  font-weight: 400;
+}
+#linkArea .col3 .col a p span {
+  display: block;
+  font-size: 14px;
+  margin-top: 10px;
+}
+#linkArea .inner {
+  padding: 0;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+#linkArea .inner ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+#linkArea .inner li {
+  width: 100%;
+}
+#linkArea .inner li:last-child h2 {
+  color: #000;
+  padding-left: 140px;
+  text-align: left;
+}
+#linkArea .inner li a {
+  position: relative;
+  display: block;
+}
+#linkArea .inner li h2 {
+  width: 100%;
+  color: #fff;
+  line-height: 1.5;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+#linkArea .inner .col2 {
+  margin-top: 0;
+  display: flex;
+  gap: 10px;
+}
+#linkArea .inner .col2 h2 {
+  font-size: 50px;
+}
+@media only screen and (max-width:1320px) {
+  #linkArea .col3 .col a {
+    padding: 0 1.515px 0 3.03vw;
+  }
+  #linkArea .col3 .col a p {
+    font-size: 3.03vw;
+  }
+  #linkArea .col3 .col a p span {
+    font-size: 1.0603vw;
+  }
+  #linkArea .inner li h2 {
+    font-size: 6.06vw;
+  }
+  #linkArea .inner .col2 h2 {
+    font-size: 3.79vw;
+  }
+  #linkArea .inner li:last-child h2 {
+    padding-left: 6.06vw;
+  }
+  #linkArea .inner li h2 span {
+    font-size: 1.52vw;
+  }
+}
+@media only screen and (max-width:767px) {
+  #linkArea .col3 {
+    gap: 10px;
+    grid-template-columns: 1fr;
+  }
+  #linkArea .col3 .col a {
+    aspect-ratio: 335 / 113;
+    padding: 0 0 0 6.06vw;
+    height: auto;
+  }
+  #linkArea .col3 .col a p {
+    font-size: 6vw;
+  }
+  #linkArea .col3 .col a p span {
+    font-size: 3vw;
+  }
+  #linkArea .inner ul {
+    margin-top: 10px;
+  }
+  #linkArea .inner .col2 {
+    flex-direction: column;
+  }
+  #linkArea .inner .col2 a {
+    aspect-ratio: 335 / 113;
+    overflow: hidden;
+  }
+  #linkArea .inner li h2 {
+    font-size: 6vw;
+  }
+  #linkArea .inner .col2 h2 {
+    font-size: 6vw;
+  }
+  #linkArea .inner li h2 span {
+    font-size: 3vw;
+  }
+}
+
+
+/* ---------------------------------------------
+*  footer
+--------------------------------------------- */
+footer {
+  font-family: "Yu Gothic", YuGothic, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", "メイリオ", Meiryo, Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+}
+footer .footImg {
+  position: relative;
+  max-width: 100vw;
+  width: 100vw;
+  margin: 176px calc(50% - 50vw) 0;
+}
+footer .footImg img {
+  max-height: 526px;
+  width: 100%;
+  object-fit: cover;
+}
+footer .footImg + .footMenu {
+  margin-top: 0;
+}
+footer .footMenu {
+  margin-top: 142px;
+}
+footer .footMenu .inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 40px 110px;
+  display: flex;
+  gap: 40px;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
+}
+footer .footMenu .col p {
+  font-size: 18px;
+  font-weight: bold;
+}
+footer .footMenu .col li {
+  font-size: 14px;
+  line-height: 1.7;
+}
+footer .footInfo {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px 15px;
+}
+footer .footInfo .col2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px 40px;
+}
+footer .footInfo .col2 .adress .logo {
+  display: flex;
+  align-items: flex-end;
+  gap: 30px;
+}
+footer .footInfo .col2 .adress .logo a {
+  width: 160px;
+}
+footer .footInfo .col2 .adress p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+footer .footInfo .col2 .adress > p {
+  margin-top: 10px;
+}
+footer .footInfo .col2 .stop {
+  flex: 1;
+  display: flex;
+  max-width: 380px;
+  gap: 20px;
+}
+footer .footInfo .col2 .stop .img {
+  width: 80px;
+}
+footer .footInfo .col2 .stop p {
+  font-size: 13px;
+  flex: 1;
+}
+footer .footInfo .groupNavi {
+  margin-top: 18px;
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 0;
+  border-top: #999 solid 1px;
+}
+footer .footInfo .groupNavi li {
+  position: relative;
+}
+footer .footInfo .groupNavi li::after {
+  content: "｜";
+  margin: 0 10px;
+}
+footer .footInfo .groupNavi li:first-child {
+  margin-right: 20px;
+}
+footer .footInfo .groupNavi li:first-child::after {
+  display: none;
+}
+footer .footInfo .groupNavi li:last-child::after {
+  display: none;
+}
+footer .footInfo #copy {
+  margin-top: 15px;
+}
+@media only screen and (max-width:1280px) {
+  footer .footMenu .inner {
+    display: grid;
+    gap: 40px;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+@media only screen and (max-width:1023px) {
+  footer .footInfo .col2 {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  footer .footInfo .col2 .stop {
+    max-width: 100%;
+  }
+  footer .footInfo .col2 .stop .img {
+    width: 40px;
+  }
+}
+@media only screen and (max-width:767px) {
+  footer .footImg {
+    margin: 20px calc(50% - 50vw) 0;
+  }
+  footer .footMenu .inner {
+    padding: 40px 20px;
+    gap: 20px;
+  }
+  footer .footMenu .col p {
+    font-size: 14px;
+  }
+  footer .footMenu .col li {
+    font-size: 12px;
+  }
+  footer .footInfo {
+    padding: 0 20px 15px;
+  }
+  footer .footInfo .col2 {
+    flex-direction: column;
+  }
+  footer .footInfo .col2 .adress .logo {
+    gap: 10px;
+  }
+  footer .footInfo .col2 .adress .logo a {
+    width: 80px;
+    padding-bottom: 2px;
+  }
+  footer .footInfo .col2 .stop {
+    gap: 15px;
+  }
+  footer .footInfo .col2 .stop p {
+    font-size: 11px;
+  }
+  footer .footInfo .col2 .adress p {
+    font-size: 12px;
+  }
+  footer .footInfo .col2 .adress {
+    width: 100%;
+    margin-top: 10px;
+  }
+  footer .footInfo .col2 .adress p {
+    font-size: 13px;
+  }
+  footer .footInfo .groupNavi li {
+    font-size: 12px;
+  }
+  footer .footInfo .groupNavi li:first-child {
+    margin-right: 0;
+    width: 100%;
+  }
+  footer .footInfo .groupNavi {
+    margin-top: 23px;
+  }
+  footer .footInfo #copy {
+    margin-top: 20px;
+    font-size: 11px;
+  }
+  footer .footInfo .groupNavi,
+  footer .footInfo #copy {
+    padding-right: 28px;
+  }
+}
+@media only screen and (max-width:580px) {
+  footer .footMenu .inner {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* ---------------------------------------------
+*  contactBtn
+--------------------------------------------- */
+#contactBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 0;
+  z-index: 10;
+}
+#contactBtn ul {
+  background: #D9D9D9;
+  text-align: center;
+  padding-bottom: 15px;
+}
+#contactBtn li.info a {
+  display: block;
+  writing-mode: vertical-rl;
+  font-size: 16px;
+  padding: 30px 0 18px;
+  width: 68px;
+  line-height: 68px;
+}
+#contactBtn li.icon a {
+  display: inline-block;
+  padding: 10px 0;
+  text-align: center;
+  width: 25px;
+}
+@media only screen and (max-width:767px) {
+  #contactBtn {
+    bottom: 0;
+  }
+  #contactBtn ul {
+    padding-bottom: 12px;
+  }
+  #contactBtn li.info a {
+    font-size: 14px;
+    padding: 18px 0 8px;
+    width: 48px;
+    line-height: 48px;
+  }
+  #contactBtn li.icon a {
+    display: inline-block;
+    padding: 5px 0;
+    text-align: center;
+  }
+}
+
+
+/* ---------------------------------------------
+*  fixedArea
+--------------------------------------------- */
+#fixedArea {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 999999;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  display: none;
+}
+#fixedArea .inner {
+  background: #fff;
+  max-width: 800px;
+  width: 100%;
+  padding: 80px 40px 60px;
+}
+#fixedArea p {
+  text-align: center;
+  font-family: "Shippori Mincho B1", serif;
+}
+#fixedArea p strong {
+  display: block;
+  font-size: 24px;
+  line-height: 1.5;
+}
+#fixedArea p span {
+  display: block;
+  font-size: 16px;
+  line-height: 2;
+  margin-top: 25px;
+}
+#fixedArea ul {
+  display: flex;
+  gap: 10px;
+  max-width: 510px;
+  margin: 35px auto 0;
+}
+#fixedArea ul li {
+  flex: 1;
+  text-align: center;
+}
+#fixedArea ul li button {
+  display: block;
+  background: #CD4E5D;
+  color: #fff;
+  text-align: center;
+  height: 60px;
+  width: 100%;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  transition: opacity .3s;
+}
+#fixedArea ul li button:hover {
+  opacity: 0.7;
+}
+#fixedArea ul li span {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+}
+@media only screen and (max-width:767px) {
+  #fixedArea .inner {
+    padding: 45px 30px 30px;
+  }
+  #fixedArea p strong {
+    font-size: 20px;
+  }
+  #fixedArea p span {
+    font-size: 14px;
+    margin-top: 10px;
+  }
+  #fixedArea ul {
+    gap: 6px;
+    margin: 20px auto 0;
+  }
+  #fixedArea ul li button {
+    height: 50px;
+  }
+  #fixedArea ul li span {
+    font-size: 10px;
+    margin-top: 2px;
+  }
+}
+
+
+/* ---------------------------------------------
+*  movie-bnr
+--------------------------------------------- */
+#menu .movie-bnr {
+  max-width: 1132px;
+  margin: -30px auto 0;
+  padding: 0 40px;
+  box-sizing: content-box;
+}
+footer .movie-bnr {
+  max-width: 1280px;
+  margin: -45px auto 105px;
+  padding: 0 40px;
+}
+.movie-bnr img {
+  width: 444px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity .3s;
+}
+.movie-bnr img:hover {
+  opacity: 0.7;
+}
+@media only screen and (max-width:767px) {
+  #menu .movie-bnr {
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  footer .movie-bnr {
+    margin: -10px 0 50px;
+    padding: 0 20px;
+  }
+  .movie-bnr img {
+    width: 100%;
+  }
+}
+
+
+/* ---------------------------------------------
+*  modal
+--------------------------------------------- */
+body.modal-hidden {
+  overflow-y: hidden;
+}
+.modal-movie {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999999;
+  width: 100%;
+  height: 100%;
+  padding: 0 20px;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  display: none;
+  /* display: flex; */
+}
+.modal-movie-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+}
+.modal-movie-scroll {
+  overflow-y: auto;
+  position: relative;
+  z-index: 1;
+  max-height: 100%;
+  max-width: 880px;
+  width: 100%;
+}
+.modal-movie-close button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 22px;
+  cursor: pointer;
+  background: none;
+  color: #fff;
+  font-family: "Shippori Mincho B1", serif;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  outline: none;
+  transition: opacity .3s;
+}
+.modal-movie-close button:hover {
+  opacity: 0.7;
+}
+.modal-movie-close button span {
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin-left: -3px;
+}
+.modal-movie-close button span::before,
+.modal-movie-close button span::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: #fff;
+}
+.modal-movie-close button span::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.modal-movie-close button span::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+.modal-movie-tab {
+  display: flex;
+  width: 100%;
+  margin-bottom: 39px;
+}
+.modal-movie-tab button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 50%;
+  padding: 27px;
+  font-family: "Shippori Mincho B1", serif;
+  font-size: 18px;
+  font-weight: bold;
+  background: none;
+  color: #EEEDE5;
+  border: none;
+  border-bottom: 2px solid #EEEDE5;
+  outline: none;
+  cursor: pointer;
+  transition: opacity .3s;
+}
+.modal-movie-tab button:hover {
+  opacity: 0.7;
+}
+.modal-movie-tab button::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  background-image: url(/img/common/icon_play-active.svg);
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.modal-movie-tab button.active {
+  background: #EEEDE5;
+  color: #000;
+}
+.modal-movie-tab button.active:hover {
+  opacity: 1.0;
+}
+.modal-movie-tab button.active::before {
+  background-image: url(/img/common/icon_play.svg);
+}
+.modal-movie-tab-content-box {
+  display: none
+}
+.modal-movie-tab-content-box:first-child {
+  display: block
+}
+@media only screen and (max-width:767px) {
+  .modal-movie-close button {
+    gap: 7px;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  .modal-movie-close button span {
+    position: relative;
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+  .modal-movie-tab {
+    margin-bottom: 20px;
+  }
+  .modal-movie-tab button {
+    gap: 5px;
+    padding: 15px 10px;
+    font-size: 16px;
+  }
+  .modal-movie-tab button::before {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+
+/* ---------------------------------------------
+*  fade
+--------------------------------------------- */
+#linkArea .inner ul li,
+#linkArea .col3 .col {
+  transform: translateY(60px);
+  opacity: 0;
+  transition: transform 1.0s cubic-bezier(.210, .60, .350, 1), opacity 1.0s cubic-bezier(.210, .60, .350, 1);
+}
+#linkArea .inner ul.fade li,
+#linkArea .col3.fade .col {
+  opacity: 1;
+  transform: translateY(0);
+}
+#linkArea .col3.fade .col:nth-child(2),
+#linkArea .inner ul.fade li:nth-child(2) {
+  transition-delay: .3s;
+}
+#linkArea .col3.fade .col:nth-child(3),
+#linkArea .inner ul.fade li:nth-child(3) {
+  transition-delay: .6s;
+}
+#linkArea .inner ul.fade li:nth-child(4) {
+  transition-delay: .9s;
+}
+#linkArea .inner ul.fade li:nth-child(5) {
+  transition-delay: 1.2s;
+}
+#linkArea .inner ul.fade li:nth-child(6) {
+  transition-delay: 1.5s;
+}
+
+
+/* ---------------------------------------------
+*  store
+--------------------------------------------- */
+#store {
+  transform: translateY(60px);
+  opacity: 0;
+  transition: transform 1.0s cubic-bezier(.210, .60, .350, 1), opacity 1.0s cubic-bezier(.210, .60, .350, 1);
+}
+#store.fade {
+  opacity: 1;
+  transform: translateY(0);
+}
+#facility + #store {
+  margin-top: -40px;
+}
+#store + #movie {
+  padding-top: 110px;
+}
+#store .inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 80px;
+  background: #F2F1F2;
+}
+#store h3 {
+  font-size: 28px;
+  font-weight: bold;
+  text-align: center;
+  margin: 0;
+  font-family: "Shippori Mincho B1", serif;
+}
+#store h3 span {
+  display: inline-block;
+}
+#store p {
+  margin-top: 20px;
+  line-height: 2;
+  font-size: 16px;
+  font-family: "Shippori Mincho B1", serif;
+}
+#store h2 + p {
+  margin-top: 40px;
+}
+#store p:first-child {
+  margin-top: 0 !important;
+}
+#store p strong {
+  display: block;
+}
+#store .box {
+  border-top: 1px solid #C5C5C5;
+  border-bottom: 1px solid #C5C5C5;
+  padding: 40px 20px;
+  margin-top: 40px;
+}
+@media only screen and (max-width:767px) {
+  #facility + #store {
+    margin-top: -60px;
+  }
+  #store {
+  background: #F2F1F2;
+  padding: 0;
+  }
+  #store + #movie {
+    padding-top: 60px;
+  }
+  #store .inner {
+    padding: 60px 20px;
+  }
+  #store h3 {
+    font-size: 20px;
+  }
+  #store p {
+    margin-top: 20px;
+    line-height: 1.8;
+    font-size: 14px;
+  }
+  #store .box {
+    padding: 30px 0 30px;
+  }
+  #store .box p{
+    margin-top: 12px;
+  }
+}
