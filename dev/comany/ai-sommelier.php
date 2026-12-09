@@ -25,89 +25,22 @@
 </head>
 <body>
 	<div id="wrap">
-    <header>
-      <div class="inner">
-      <p><a href="/">高畠ワイナリー</a></p>
-      <div class="naviArea">
-        <div id="gNavi">
-        <ul>
-          <li><a href="https://www.takahata-winery.jp/about-winery/">ABOUT</a></li>
-          <li><a href="https://www.takahata-winery.jp/facility/">WINERY</a></li>
-          <li><a href="https://www.takahata-winery.jp/lineup/">WINES</a></li>
-          <li><a href="https://www.takahata-winery.jp/news/">NEWS</a></li>
-          <li><a href="https://takahata-winery-club.com/" target="_blank">ONLINE SHOP</a></li>
-        </ul>
-        </div>
-      </div>
-      <div id="menuBtn"><span></span><h2>MENU</h2></div>
-      <div id="menu">
-        <div class="inner">
-        <ul class="list">
-          <li><span>ABOUT</span>
-          <ul>
-            <li><a href="https://www.takahata-winery.jp/vision/">ビジョン・使命</a></li>
-            <li><a href="https://www.takahata-winery.jp/about-winery/">ワイナリーについて</a></li>
-            <li><a href="https://www.takahata-winery.jp/vineyard/">ヴィンヤードについて</a></li>
-            <li><a href="https://www.takahata-winery.jp/wine-making//">醸造について</a></li>
-          </ul>
-          </li>
-          <li><span>WINERY</span>
-          <ul>
-            <li><a href="https://www.takahata-winery.jp/facility/">ワイナリーのご案内</a></li>
-            <li class="access"><a href="https://www.takahata-winery.jp/facility/#access">アクセス</a></li>
-          </ul>
-          </li>
-          <li><span>WINES</span>
-          <ul>
-            <li><a href="https://www.takahata-winery.jp/lineup/">ラインナップ</a></li>
-            <li><a href="https://www.takahata-winery.jp/lineup/haut-vigne/">ドメーヌタカハタオーヴィーニュ</a></li>
-            <li><a href="https://www.takahata-winery.jp/list_product.php">ワインデータベース</a></li>
-            <li><a href="https://www.takahata-winery.jp/list_award.php">受賞歴</a></li>
-          </ul>
-          </li>
-          <li><span>NEWS</span>
-          <ul>
-            <li><a href="https://www.takahata-winery.jp/news/information/">お知らせ</a></li>
-            <li><a href="https://www.takahata-winery.jp/news/event/">イベント</a></li>
-            <li><a href="https://www.takahata-winery.jp/news/pickup/">ピックアップ</a></li>
-            <li><a href="https://www.takahata-winery.jp/news/qu.html/">空Qu ONLINE</a></li>
-          </ul>
-          </li>
-          <li><span>CONTACT</span>
-          <ul>
-            <li><a href="https://www.takahata-winery.jp/contact/">お問い合わせ</a></li>
-            <li><a href="https://www.takahata-winery.jp/contactus/company.html/">会社概要</a></li>
-          </ul>
-          </li>
-          <li><span>ONLINE SHOP</span>
-          <ul>
-            <li><a href="https://takahata-winery-club.com/" target="_blank">オンラインショップ</a></li>
-          </ul>
-          </li>
-        </ul>
-        </div>
-        <div class="movie-bnr">
-          <img class="modal-movie-btn" src="/img/common/bnr_movie.jpg?2608271609" alt="MOVIE 動画で見る高畠ワイナリー">
-        </div>
-      </div>
-      </div>
-    </header>
 		
     <div id="container">
       <div class="mainTtl">
-        <p>WINE DATA BASE</p>
-        <h1>ワインデータベース</h1>
+        <p>AI レコメンド</p>
+        <h1>コマニー</h1>
       </div>
       <section>
-        <h1 class="ttl">あなたにぴったりのワインを探そう</h1>
+        <h1 class="ttl">XisFrameを探そう</h1>
         <div class="search">
         <div class="img"><img src="img/wine-database/img-sommelier.png" alt=""></div>
-        <h2>高畠ワイナリー AIソムリエ</h2>
-        <p>料理・気分・味わい・予算など、<br class="spOnly">自由にご相談ください。</p>
+        <h2>コマニー AIレコメンド</h2>
+        <p>XisFrameについて<br class="spOnly">自由にご相談ください。</p>
         <div id="search-cover">
           <div class="box" id="searchText">
             <form action="" method="post">
-              <input type="text" name="keyword" id="keyword" placeholder="どんなワインをお探しですか？ワインの希望を入力してください">
+              <input type="text" name="keyword" id="keyword" placeholder="">
               <button type="button" id="enterBtn">送信</button>
             </form>
           </div>
