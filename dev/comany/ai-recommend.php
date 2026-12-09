@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&amp;family=Shippori+Mincho+B1:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&amp;display=swap" rel="stylesheet">
 <link href="./css/common.css?<?php echo date("ymdHi"); ?>" rel="stylesheet">
-<link href="./css/ai-sommelier.css?<?php echo date("ymdHi"); ?>" rel="stylesheet">
+<link href="./css/ai-recommend.css?<?php echo date("ymdHi"); ?>" rel="stylesheet">
 <script src="./js/jquery-3.7.1.min.js"></script>
 <script src="./js/common.js?<?php echo date("ymdHi"); ?>"></script>
 <style>
