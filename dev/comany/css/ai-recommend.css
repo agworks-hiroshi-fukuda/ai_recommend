@@ -132,7 +132,6 @@ section p.note {
   margin-top: 10px;
 }
 .result ul {
-  display: flex;
   width: 100%;
   gap: 40px 15px;
   flex-wrap: wrap;
