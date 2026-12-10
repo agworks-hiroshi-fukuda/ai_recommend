@@ -1,3 +1,9 @@
+<?php
+// $pos = strpos($_SERVER['DOCUMENT_ROOT'], "public_html");
+// $logfile = substr($_SERVER['DOCUMENT_ROOT'], 0, $pos) . "log/" . $_SERVER['HTTP_HOST'] . "/comany/log_" . date('Ymd') . ".log";
+// $message = date('Y/m/d h:i:s') . " " . "アクセスがありました。"; 
+// error_log("\n".$message, 3, $logfile);
+?>
 <!doctype html>
 <html>
 <head>
@@ -25,7 +31,73 @@
 </head>
 <body>
 	<div id="wrap">
-		
+    <header>
+      <div class="inner">
+      <p><a href="/">高畠ワイナリー</a></p>
+      <div class="naviArea">
+        <div id="gNavi">
+        <ul>
+          <li><a href="https://www.takahata-winery.jp/about-winery/">ABOUT</a></li>
+          <li><a href="https://www.takahata-winery.jp/facility/">WINERY</a></li>
+          <li><a href="https://www.takahata-winery.jp/lineup/">WINES</a></li>
+          <li><a href="https://www.takahata-winery.jp/news/">NEWS</a></li>
+          <li><a href="https://takahata-winery-club.com/" target="_blank">ONLINE SHOP</a></li>
+        </ul>
+        </div>
+      </div>
+      <div id="menuBtn"><span></span><h2>MENU</h2></div>
+      <div id="menu">
+        <div class="inner">
+        <ul class="list">
+          <li><span>ABOUT</span>
+          <ul>
+            <li><a href="https://www.takahata-winery.jp/vision/">ビジョン・使命</a></li>
+            <li><a href="https://www.takahata-winery.jp/about-winery/">ワイナリーについて</a></li>
+            <li><a href="https://www.takahata-winery.jp/vineyard/">ヴィンヤードについて</a></li>
+            <li><a href="https://www.takahata-winery.jp/wine-making//">醸造について</a></li>
+          </ul>
+          </li>
+          <li><span>WINERY</span>
+          <ul>
+            <li><a href="https://www.takahata-winery.jp/facility/">ワイナリーのご案内</a></li>
+            <li class="access"><a href="https://www.takahata-winery.jp/facility/#access">アクセス</a></li>
+          </ul>
+          </li>
+          <li><span>WINES</span>
+          <ul>
+            <li><a href="https://www.takahata-winery.jp/lineup/">ラインナップ</a></li>
+            <li><a href="https://www.takahata-winery.jp/lineup/haut-vigne/">ドメーヌタカハタオーヴィーニュ</a></li>
+            <li><a href="https://www.takahata-winery.jp/list_product.php">ワインデータベース</a></li>
+            <li><a href="https://www.takahata-winery.jp/list_award.php">受賞歴</a></li>
+          </ul>
+          </li>
+          <li><span>NEWS</span>
+          <ul>
+            <li><a href="https://www.takahata-winery.jp/news/information/">お知らせ</a></li>
+            <li><a href="https://www.takahata-winery.jp/news/event/">イベント</a></li>
+            <li><a href="https://www.takahata-winery.jp/news/pickup/">ピックアップ</a></li>
+            <li><a href="https://www.takahata-winery.jp/news/qu.html/">空Qu ONLINE</a></li>
+          </ul>
+          </li>
+          <li><span>CONTACT</span>
+          <ul>
+            <li><a href="https://www.takahata-winery.jp/contact/">お問い合わせ</a></li>
+            <li><a href="https://www.takahata-winery.jp/contactus/company.html/">会社概要</a></li>
+          </ul>
+          </li>
+          <li><span>ONLINE SHOP</span>
+          <ul>
+            <li><a href="https://takahata-winery-club.com/" target="_blank">オンラインショップ</a></li>
+          </ul>
+          </li>
+        </ul>
+        </div>
+        <div class="movie-bnr">
+          <img class="modal-movie-btn" src="/img/common/bnr_movie.jpg?2608271609" alt="MOVIE 動画で見る高畠ワイナリー">
+        </div>
+      </div>
+      </div>
+    </header>
     <div id="container">
       <div class="mainTtl">
         <p>AI レコメンド</p>
@@ -54,22 +126,20 @@
                 <p class="user_input"></p>
               </div>
               <div class="row">
-                <h3><span><img src="img/wine-database/img-sommelier.png" alt="">ソムリエからのコメント</span></h3>
-                <p class="sommeier_message"></p>
+                <h3><span><img src="img/wine-database/img-sommelier.png" alt="">コメント</span></h3>
+                <p class="message"></p>
               </div>
             </div>
             <ul>
               <li>
                 <img src="img/wine-database/demo.jpg" alt="">
                 <div class="txt">
-                  <h4 class="product-name">ヴィンテージ ワイン名 容量</h4>
-                  <p class="product-detail">製品カテゴリ<br>カテゴリ説明</p>
-                  <a href="" target="_blank">購入はこちら</a>
+                  <a href="" target="_blank"></a>
                 </div>
               </li>
             </ul>
           </div>
-          <div id="loader"><p>ご希望のワインを探しています<span class="dot"><span></span><span></span><span></span></span></p></div>
+          <div id="loader"><p>検索中<span class="dot"><span></span><span></span><span></span></span></p></div>
         </div>
       </section>
     </div>
@@ -127,7 +197,7 @@
           const clone = $('#result_box > .template').clone();
           $(clone).removeClass('template');
           $(clone).find('.user_input').text(_user_input);
-          $(clone).find('.sommeier_message').text("申し訳ありません。検索に失敗しました。");
+          $(clone).find('.message').text("申し訳ありません。検索に失敗しました。");
           $(clone).find('ul').remove();
           $('#result_box #loader').before(clone);
           resolve(-1);
@@ -135,25 +205,11 @@
           const clone = $('#result_box > .template').clone();
           $(clone).removeClass('template');
           $(clone).find('.user_input').text(_user_input);
-          $(clone).find('.sommeier_message').text(data.result.ai_output.sommelier_message);
-          data['result']['wine_data'].forEach(wine => {
+          $(clone).find('.message').text(data.result.message);
+          data['result']['url'].forEach(url => {
             const li_clone = $(clone).find('ul').find('li').eq(0).clone();
-            const vintage = wine.year;
-            const name = wine.product_name;
-            const ec = wine.ec;
-            const product_category = wine.product_category;
-            const description = wine.description;
-            const jan_code = wine.jan_code;
-            const milliliters = wine.milliliters;
-            const release_status = wine.release_status;
-            $(li_clone).find('img').attr('src', "img/wine-database/"+jan_code+".jpg");
-            $(li_clone).find('.product-name').text(vintage+'\u0020'+name+'\u0020'+milliliters);
-            $(li_clone).find('.product-detail').text(product_category+"\n"+description);
-            if(ec !== "" && release_status !== "SOLD OUT" && release_status !== "未"){
-              $(li_clone).find('a').attr('href', ec);
-            }else{
-              $(li_clone).find('a').remove();
-            }
+            $(li_clone).find('a').attr('href', url);
+            $(li_clone).find('a').text(url);
             $(clone).find('ul').append(li_clone);
           });
           $(clone).find('ul').find('li').eq(0).remove();
@@ -166,7 +222,7 @@
         const clone = $('#result_box > .template').clone();
         $(clone).removeClass('template');
         $(clone).find('.user_input').text(_user_input);
-        $(clone).find('.sommeier_message').text("申し訳ありません。検索に失敗しました。");
+        $(clone).find('.message').text("申し訳ありません。検索に失敗しました。");
         $(clone).find('ul').remove();
         $('#result_box #loader').before(clone);
         resolve(-1);
