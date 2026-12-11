@@ -19,8 +19,8 @@
 <title>AIレコメンド｜コマニー</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&amp;family=Shippori+Mincho+B1:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&amp;display=swap" rel="stylesheet">
-<link href="./css/common.css?<?php echo date("ymdHi"); ?>" rel="stylesheet">
-<link href="./css/ai-recommend.css?<?php echo date("ymdHi"); ?>" rel="stylesheet">
+<link href="./css/common_catalog.css?<?php echo date("ymdHi"); ?>" rel="stylesheet">
+<link href="./css/ai-recommend_catalog.css?<?php echo date("ymdHi"); ?>" rel="stylesheet">
 <script src="./js/jquery-3.7.1.min.js"></script>
 <script src="./js/common.js?<?php echo date("ymdHi"); ?>"></script>
 <style>
@@ -132,9 +132,10 @@
             </div>
             <ul>
               <li>
-                <img src="img/wine-database/demo.jpg" alt="">
+                <img class="thumb" src="" alt="">
                 <div class="txt">
-                  <a href="" target="_blank"></a>
+                  <p class="comment"></p>
+                  <a class="simulator_url" href=""></a>
                 </div>
               </li>
             </ul>
@@ -178,10 +179,10 @@
     }, 500);
     const user_input = $('#keyword').val();
     $('#keyword').val("");
-    const result = await call_sommelier(user_input);
+    const result = await get_recommend(user_input);
     $('#loader').fadeOut(0);
   });
-  function call_sommelier(_user_input){
+  function get_recommend(_user_input){
     return new Promise((resolve, reject) => {
       $.ajax({
         type: "POST",
@@ -206,10 +207,18 @@
           $(clone).removeClass('template');
           $(clone).find('.user_input').text(_user_input);
           $(clone).find('.message').text(data.result.message);
-          data['result']['url'].forEach(url => {
+          const date = <?php echo date("YmdHi")?>;
+          const uid = "MmQUAhyUJK44KM";
+          data['result']['record'].forEach(value => {
+            const thumb_name = value.thumb_name;
+            const comment = value.comment;
+            const simulator_url = `https://v2.3d-simulator.com/?uid=${uid}&${value.param}`;
             const li_clone = $(clone).find('ul').find('li').eq(0).clone();
-            $(li_clone).find('a').attr('href', url);
-            $(li_clone).find('a').text(url);
+            const img_path = `./user/${uid}/comany_2_2/catalog/${thumb_name}?${date}`;
+            $(li_clone).find('.thumb').attr('src', img_path);
+            $(li_clone).find('.comment').text(comment);
+            $(li_clone).find('.simulator_url').attr('href', simulator_url);
+            $(li_clone).find('.simulator_url').text("シミュレータはこちら");
             $(clone).find('ul').append(li_clone);
           });
           $(clone).find('ul').find('li').eq(0).remove();

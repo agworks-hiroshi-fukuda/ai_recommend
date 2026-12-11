@@ -1,12 +1,12 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
-// $pos = strpos($_SERVER['DOCUMENT_ROOT'], "public_html");
-// $logfile = substr($_SERVER['DOCUMENT_ROOT'], 0, $pos) . "log/" . $_SERVER['HTTP_HOST'] . "/comany/log_" . date('Ymd') . ".log";
+$pos = strpos($_SERVER['DOCUMENT_ROOT'], "public_html");
+$logfile = substr($_SERVER['DOCUMENT_ROOT'], 0, $pos) . "log/" . $_SERVER['HTTP_HOST'] . "/comany/log_" . date('Ymd') . ".log";
 if($_SERVER['REQUEST_METHOD'] === "POST"){
   main();
 }else{
-  $message = date('Y/m/d h:i:s') . " " . "[Alert]POST以外の不正なアクセスがあったため処理を終了しました。"; 
-  // error_log("\n".$message, 3, $logfile);
+  $message = date('Y/m/d H:i:s') . " " . "[Alert]POST以外の不正なアクセスがあったため処理を終了しました。"; 
+  error_log("\n".$message, 3, $logfile);
   exit();
 }
 
@@ -27,23 +27,32 @@ function main(){
 
   $pos = strpos($_SERVER['DOCUMENT_ROOT'], "/public_html");
   $result = $common->load_env(substr($_SERVER['DOCUMENT_ROOT'], 0, $pos) . "/env/" . $_SERVER['HTTP_HOST'] . "/.env");
+  if($result === false){
+    $message = date('Y/m/d H:i:s') . " " . "[Error]gemini api keyの取得に失敗したため処理を終了しました。"; 
+    error_log("\n".$message, 3, $logfile);
+    $returnData['status'] = -3;
+    exit(json_encode($returnData));
+  }
 
-  $csv = substr($_SERVER['DOCUMENT_ROOT'], 0, $pos) . "/data/" . $_SERVER['HTTP_HOST'] . "/comany/comment_and_url_list.csv";
+  $csv = "../user/MmQUAhyUJK44KM/comany_2_2/catalog/catalog.csv";
+  if(!file_exists($csv)){
+    $message = date('Y/m/d H:i:s') . " " . "[Error]catalog.csvが存在しないため処理を終了しました。"; 
+    error_log("\n".$message, 3, $logfile);
+    $returnData['status'] = -1;
+    exit(json_encode($returnData));
+  }
+
   $result = file_get_contents($csv);
-  // if($result === false){
-  //   $message = date('Y/m/d h:i:s') . " " . "[Error]設定情報取得に失敗したため処理を終了しました。"; 
-  //   // error_log("\n".$message, 3, $logfile);
-  //   $returnData['status'] = -2;
-  //   exit(json_encode($returnData));
-  // }else{
-  //   $returnData['status'] = 200;
-  //   $returnData['result'] = $result;
-  //   exit(json_encode($returnData));
-  // }
+  if($result === false){
+    $message = date('Y/m/d H:i:s') . " " . "[Error]catalog.csv取得に失敗したため処理を終了しました。"; 
+    error_log("\n".$message, 3, $logfile);
+    $returnData['status'] = -2;
+    exit(json_encode($returnData));
+  }
   $csv_data = $result;
   $result = request_to_gemini_api($user_input_keyword, $csv_data);
   if(!is_array($result)){
-    $returnData['status'] = $result;
+    $returnData['status'] = -4;
     exit(json_encode($returnData));
   }else{
     $returnData['status'] = 200;
@@ -65,7 +74,14 @@ function request_to_gemini_api($_user_input, $_csv_data){
       "contents" => [
           [
               "parts" => [
-                  ["text" => "ユーザーの要望に合うCSVデータの行を抽出してください。複数行抽出しても構いません。CSVデータの1列目は、お勧めするXsis-Frameのコメント、2列目はお勧めするXsis-Franeを表すURL。要望: " . $_user_input . " CSVデータ：" . $_csv_data]
+                  ["text" => 
+                    "ユーザーの要望に合うレコードをCSVデータのお勧めコメント列から探し、要望に合うレコードを抽出してください。
+                    複数行抽出しても構いません。
+                    CSVデータの1列目は、お勧めするシミュレータのパラメータ列です。
+                    CSVデータの2列目は、サムネイル画像のファイル名列です。
+                    CSVデータの3列目は、お勧めコメント列です。
+                    ユーザーの要望: " . $_user_input . " CSVデータ：" . $_csv_data
+                  ]
               ]
           ]
       ],
@@ -78,17 +94,32 @@ function request_to_gemini_api($_user_input, $_csv_data){
           "responseSchema" => [
               "type" => "OBJECT",
               "properties" => [
-                  "url" => [
+                  "record" => [
                     "type" => "ARRAY",
-                    "items" => ["type" => "STRING"],
-                    "description" => "ユーザーの要望にマッチしたURL",
+                    "items" => [
+                      "type" => "OBJECT",
+                      "properties" => [
+                        "param" => [
+                          "type" => "STRING",
+                          "description" => "ユーザーの要望にマッチしたレコードの1列目",
+                        ],
+                        "thumb_name" => [
+                          "type" => "STRING",
+                          "description" => "ユーザーの要望にマッチしたレコードの2列目",
+                        ],
+                        "comment" => [
+                          "type" => "STRING",
+                          "description" => "ユーザーの要望にマッチしたレコードの3列目",
+                        ],
+                      ],
+                    ],
                   ],
                   "message" => [
                       "type" => "STRING",
                       "description" => "ユーザーへの返答・共感コメント"
-                  ]
+                  ],
               ],
-              "required" => ["url","message"]
+              "required" => ["record","message"]
           ]
       ]
   ];
@@ -102,6 +133,13 @@ function request_to_gemini_api($_user_input, $_csv_data){
   curl_close($ch);
   
   $result = json_decode($response, true);
+  if(array_key_exists('error', $result)){
+    $error_code = $result['error']['code'];
+    $error_message = $result['error']['message'];
+    $message = date('Y/m/d H:i:s') . " " . "[Error]code:$error_code $error_message"; 
+    error_log("\n".$message, 3, $logfile);
+    return false;
+  }
   $aiOutput = json_decode($result['candidates'][0]['content']['parts'][0]['text'], true);
   return $aiOutput;
 }
